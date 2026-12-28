@@ -79,6 +79,19 @@ input, select, textarea {
   color: var(--text);
 }
 
+/* iOS Safari は日付欄に独自の最小幅を持たせ、幅100%を超えてはみ出すため、標準の見た目を外す */
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  min-height: 42px;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--accent);
