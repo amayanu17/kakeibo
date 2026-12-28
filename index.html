@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#14161a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="家計簿">
+  <title>家計簿</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+</head>
+<body data-page="connecting">
+  <section id="screen-connecting" class="screen center-screen">
+    <p class="muted">接続しています…</p>
+  </section>
+
+  <section id="screen-login" class="screen center-screen hidden">
+    <form id="login-form" class="card login-card">
+      <h1>家計簿</h1>
+      <label for="login-password">パスワード</label>
+      <input id="login-password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="btn-primary" id="login-btn">ログイン</button>
+      <p id="login-message" class="message"></p>
+    </form>
+  </section>
+
+  <section id="screen-offline" class="screen center-screen hidden">
+    <div class="card login-card">
+      <h1>接続できません</h1>
+      <p id="offline-message">サーバーに接続できません</p>
+      <button type="button" class="btn-primary" id="offline-retry-btn">再試行</button>
+    </div>
+  </section>
+
+  <section id="screen-main" class="screen hidden">
+    <main id="feature-views"></main>
+    <nav id="tab-bar"></nav>
+  </section>
+
+  <script type="module" src="core/app.js"></script>
+</body>
+</html>
